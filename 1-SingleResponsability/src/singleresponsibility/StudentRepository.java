@@ -25,35 +25,5 @@ public class StudentRepository {
         return storage.getAll();
     }
 
-    public void export() {
-
-        List<Student> students = this.getAll();
-        StringBuilder sb = new StringBuilder();
-
-        sb.append("Id;Fullname;Grades\n");
-
-        for (Student student : students) {
-            sb.append(student.getId())
-              .append(";")
-              .append(student.getFullname())
-              .append(";")
-              .append(
-                  student.getGrades()
-                         .stream()
-                         .map(String::valueOf)
-                         .reduce((a, b) -> a + "|" + b)
-                         .orElse("")
-              )
-              .append("\n");
-        }
-
-        try {
-            Files.write(
-                Path.of("Students.csv"),
-                sb.toString().getBytes(StandardCharsets.UTF_16)
-            );
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+   
 }

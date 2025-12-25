@@ -1,6 +1,6 @@
 package openclose;
 
-public class EmployeeFullTime {
+public class EmployeeFullTime implements Employee {
     private String fullname;
     private int hoursWorked;
 
@@ -9,11 +9,11 @@ public class EmployeeFullTime {
         this.hoursWorked = hoursWorked;
     }
 
-    public String getFullname() {
-        return fullname;
-    }
+    public String getFullname() { return fullname; }
+    public int getHoursWorked() { return hoursWorked; }
 
-    public int getHoursWorked() {
-        return hoursWorked;
+    @Override
+    public double calculateSalary() {
+        return 30000 * hoursWorked;
     }
 }
